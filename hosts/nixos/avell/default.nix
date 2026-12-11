@@ -1,0 +1,32 @@
+{ theme, ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+    ../../common/optional/hardware/bluetooth.nix
+    ../../common/optional/hardware/logitech.nix
+
+    ../../common/optional/hardware/gpu/amd.nix
+
+    ../../common/optional/boot/grub.nix
+
+    ../../common/optional/login/sddm.nix
+
+    ../../common/optional/desktop/kde.nix
+
+    ../../common/optional/services/backlight.nix
+
+    ../../common/optional/services/temperature.nix
+    ../../common/optional/services/dev
+
+    ../../common/users/g8-fuentes.nix
+    ../../common/optional/stylix.nix
+
+  ];
+
+  console.keyMap = "us";
+  services.xserver.xkb.layout = "us";
+
+  stylix.image = theme.wallpaper "avell";
+  networking.hostName = "avell";
+
+}

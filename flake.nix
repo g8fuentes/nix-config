@@ -29,13 +29,7 @@
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      nix-darwin,
-      home-manager,
-      ...
-    }@inputs:
+    { self, nixpkgs, ... }@inputs:
     let
       inherit (self) outputs;
       domain = "g8-space.com.br";
@@ -47,6 +41,9 @@
       ];
 
       forEachPkgs = f: forEachSystem (sys: f nixpkgs.legacyPackages.${sys});
+
+      mkHost = import ./lib/mkHost.nix { inherit inputs outputs; };
+      mkHome = import ./lib/mkHome.nix { inherit inputs outputs; };
     in
     {
       lib = import ./lib { inherit (nixpkgs) lib; };
@@ -54,110 +51,63 @@
       packages = forEachPkgs (pkgs: import ./pkgs { inherit pkgs; });
       devShells = forEachPkgs (pkgs: import ./shell.nix { inherit pkgs; });
 
-      nixosConfigurations.sun = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs outputs domain; };
-        modules = [
-          ./hosts/sun
-          inputs.sops-nix.nixosModules.sops
-          inputs.stylix.nixosModules.stylix
-        ];
-      };
-      homeConfigurations."g8-fuentes@sun" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."x86_64-linux";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.homeModules.sops
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/sun
-        ];
+      nixosConfigurations = {
+        server = mkHost.nixos {
+          hostname = "server";
+          specialArgs = { inherit domain; };
+        };
+
+        # NixOS dentro do WSL
+        desktop = mkHost.nixos {
+          hostname = "desktop";
+          modules = [ inputs.nixos-wsl.nixosModules.wsl ];
+        };
+
+        acer = mkHost.nixos { hostname = "acer"; };
+        avell = mkHost.nixos { hostname = "avell"; };
       };
 
-      # Termux: proot NixOS running as root, with single-user Nix
-      homeConfigurations."mercury" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."aarch64-linux";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/mercury
-        ];
-      };
+      darwinConfigurations.m1 = mkHost.darwin { hostname = "m1"; };
+      darwinPackages = self.darwinConfigurations.m1.pkgs;
 
-      nixosConfigurations.jupiter =nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs outputs; };
-        modules = [
-          ./hosts/jupiter
-          inputs.sops-nix.nixosModules.sops
-          inputs.nixos-wsl.nixosModules.wsl
-        ];
-      };
-      homeConfigurations."g8-fuentes@jupiter" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."x86_64-linux";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.homeModules.sops
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/jupiter
-        ];
-      };
+      homeConfigurations = {
+        "g8-fuentes@server" = mkHome {
+          user = "g8-fuentes";
+          host = "server";
+          system = "x86_64-linux";
+        };
 
-      darwinConfigurations."saturn" = nix-darwin.lib.darwinSystem {
-        specialArgs = { inherit inputs outputs; };
-        modules = [
-          ./hosts/saturn
-        ];
-      };
-      homeConfigurations."administrador@saturn" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."aarch64-darwin";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.homeModules.sops
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/saturn
-        ];
-      };
+        "g8-fuentes@desktop" = mkHome {
+          user = "g8-fuentes";
+          host = "desktop";
+          system = "x86_64-linux";
+        };
 
-      darwinPackages = self.darwinConfigurations."saturn".pkgs;
+        "g8-fuentes@acer" = mkHome {
+          user = "g8-fuentes";
+          host = "acer";
+          system = "x86_64-linux";
+        };
 
-      homeConfigurations."g8-fuentes@uranus" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."x86_64-linux";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.homeModules.sops
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/uranus
-        ];
-      };
-      nixosConfigurations.uranus = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.nixosModules.sops
-          inputs.stylix.nixosModules.stylix
-          ./hosts/uranus
-        ];
-      };
+        "g8-fuentes@avell" = mkHome {
+          user = "g8-fuentes";
+          host = "avell";
+          system = "x86_64-linux";
+        };
 
-      homeConfigurations."g8-fuentes@neptune" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."x86_64-linux";
-        extraSpecialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.homeModules.sops
-          inputs.stylix.homeModules.stylix
-          inputs.nixvim.homeModules.nixvim
-          ./home/neptune
-        ];
-      };
-      nixosConfigurations.neptune = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs outputs; };
-        modules = [
-          inputs.sops-nix.nixosModules.sops
-          inputs.stylix.nixosModules.stylix
-          ./hosts/neptune
-        ];
+        # Termux: NixOS em proot como root, com Nix single-user
+        "g8-fuentes@mercury" = mkHome {
+          user = "g8-fuentes";
+          host = "mercury";
+          system = "aarch64-linux";
+          sops = false;
+        };
+
+        "administrador@m1" = mkHome {
+          user = "administrador";
+          host = "m1";
+          system = "aarch64-darwin";
+        };
       };
     };
 }

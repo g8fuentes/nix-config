@@ -1,0 +1,42 @@
+{ ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+    ../../common/optional/hardware/bluetooth.nix
+    ../../common/optional/hardware/logitech.nix
+
+    ../../common/optional/hardware/gpu/amd.nix
+
+    ../../common/optional/boot/grub.nix
+
+    ../../common/optional/login/greet
+
+    ../../common/optional/desktop/hyprland.nix
+
+    ../../common/optional/services/backlight.nix
+
+    ../../common/optional/services/temperature.nix
+    ../../common/optional/services/dev
+
+    ../../common/users/g8-fuentes.nix
+    ../../common/optional/stylix.nix
+
+  ];
+
+  console.keyMap = "br-abnt2";
+  services.xserver.xkb.layout = "br";
+  services.xserver.xkb.variant = "abnt2";
+
+  networking.hostName = "acer";
+
+  # Root fs is a slow 5400rpm HDD; nh-clean's weekly GC has Persistent=true
+  # and was running at full I/O priority right after boot (~15min), starving
+  # disk access for every app the user tried to open.
+  systemd.services.nh-clean.serviceConfig = {
+    IOSchedulingClass = "idle";
+    CPUSchedulingPolicy = "idle";
+    Nice = 19;
+  };
+  systemd.timers.nh-clean.timerConfig.RandomizedDelaySec = "30min";
+
+}

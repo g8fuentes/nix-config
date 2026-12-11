@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-moon.yaml";
+  base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa.yaml";
 
   colors = builtins.listToAttrs (
     map
@@ -22,20 +22,20 @@ let
   );
 in
 {
-  name = "tokyo-night-moon";
-  variant = "moon";
+  name = "kanagawa";
+  variant = "wave";
   polarity = "dark";
   inherit base16Scheme colors;
   vscode = {
     extension = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
       mktplcRef = {
-        publisher = "PatrickNasralla";
-        name = "tokyo-night-moon";
-        version = "1.1.4";
-        hash = "sha256-8rUbsDCk7JHSN4vn+TNTmIrx8ma53hH/1x0trqDwU7Y=";
+        publisher = "metaphore";
+        name = "kanagawa-vscode-color-theme";
+        version = "1.2.0";
+        hash = "sha256-5cyVI6mAe+jG+kYQBRkKNzIRDYoY4LpW71yamlNEHRM=";
       };
     };
-    colorTheme = "Tokyo Night Moon";
+    colorTheme = "Kanagawa Wave";
   };
   monospace = {
     name = "JetBrainsMonoNL Nerd Font";
