@@ -2,7 +2,7 @@
 {
 
   imports = [
-    ../common/optional/desktop/kde.nix
+    ../common/optional/desktop/gnome.nix
 
     ../common/optional/cli
     ../common/optional/neovim

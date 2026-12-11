@@ -9,7 +9,7 @@
     ./hardware-configuration.nix
 
     ../../common/optional/boot/systemd-boot.nix
-    ../../common/users/g8-fuentes.nix
+    ../../common/users/g8fuentes.nix
 
     ./selfhost-services/homepage-dashboard.nix
 
@@ -21,7 +21,7 @@
     ./server-services/postgres.nix
     ./server-services/tailscale.nix
   ];
-  services.getty.autologinUser = "g8-fuentes";
+  services.getty.autologinUser = "g8fuentes";
   services.openssh.enable = true;
 
   hardware = {

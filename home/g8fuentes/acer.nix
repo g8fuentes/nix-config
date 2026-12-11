@@ -2,7 +2,7 @@
 {
 
   imports = [
-    ../common/optional/desktop/hyprland.nix
+    ../common/optional/desktop/cosmic.nix
 
     ../common/optional/browsers/qutebrowser.nix
     ../common/optional/browsers/firefox.nix
@@ -15,10 +15,5 @@
 
   ];
 
-  wayland.windowManager.hyprland.settings.input = {
-    kb_layout = "br";
-    kb_variant = "abnt2";
-  };
-
-  # sem wallpaper: o fundo é a cor base00 do tema (hyprland misc.background_color)
+  # layout do teclado vem do host (services.xserver.xkb), o cosmic-comp le dali
 }

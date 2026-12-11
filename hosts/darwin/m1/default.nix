@@ -2,7 +2,7 @@
 
 {
 
-  imports = [ ../../common/users/g8-fuentes.nix ];
+  imports = [ ../../common/users/g8fuentes.nix ];
   networking.hostName = "m1";
 
 }

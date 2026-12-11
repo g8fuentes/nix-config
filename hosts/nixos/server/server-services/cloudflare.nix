@@ -13,7 +13,7 @@ in
       enable = true;
       tunnels = {
         "0c006025-b0ae-414d-bb54-542079b3dac2" = {
-          credentialsFile = "${config.users.users.g8-fuentes.home}/.cloudflared/0c006025-b0ae-414d-bb54-542079b3dac2.json";
+          credentialsFile = "${config.users.users.g8fuentes.home}/.cloudflared/0c006025-b0ae-414d-bb54-542079b3dac2.json";
 
           ingress = {
             "${domain}" = {

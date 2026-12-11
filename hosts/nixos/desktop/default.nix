@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../common/users/g8-fuentes.nix
+    ../../common/users/g8fuentes.nix
 
     ../../common/optional/services/dev
   ];
@@ -14,7 +14,7 @@
     useWindowsDriver = true;
     interop.register = true;
 
-    defaultUser = "g8-fuentes";
+    defaultUser = "g8fuentes";
     startMenuLaunchers = true;
 
     docker-desktop.enable = true;

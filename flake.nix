@@ -71,33 +71,33 @@
       darwinPackages = self.darwinConfigurations.m1.pkgs;
 
       homeConfigurations = {
-        "g8-fuentes@server" = mkHome {
-          user = "g8-fuentes";
+        "g8fuentes@server" = mkHome {
+          user = "g8fuentes";
           host = "server";
           system = "x86_64-linux";
         };
 
-        "g8-fuentes@desktop" = mkHome {
-          user = "g8-fuentes";
+        "g8fuentes@desktop" = mkHome {
+          user = "g8fuentes";
           host = "desktop";
           system = "x86_64-linux";
         };
 
-        "g8-fuentes@acer" = mkHome {
-          user = "g8-fuentes";
+        "g8fuentes@acer" = mkHome {
+          user = "g8fuentes";
           host = "acer";
           system = "x86_64-linux";
         };
 
-        "g8-fuentes@avell" = mkHome {
-          user = "g8-fuentes";
+        "g8fuentes@avell" = mkHome {
+          user = "g8fuentes";
           host = "avell";
           system = "x86_64-linux";
         };
 
         # Termux: NixOS em proot como root, com Nix single-user
-        "g8-fuentes@mercury" = mkHome {
-          user = "g8-fuentes";
+        "g8fuentes@mercury" = mkHome {
+          user = "g8fuentes";
           host = "mercury";
           system = "aarch64-linux";
           sops = false;

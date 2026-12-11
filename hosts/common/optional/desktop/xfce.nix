@@ -11,7 +11,7 @@
     displayManager = {
       autoLogin = {
         enable = true;
-        user = "g8-fuentes";
+        user = "g8fuentes";
       };
       defaultSession = "xfce";
     };

@@ -9,16 +9,14 @@
 
     ../../common/optional/boot/grub.nix
 
-    ../../common/optional/login/greet
-
-    ../../common/optional/desktop/hyprland.nix
+    ../../common/optional/desktop/cosmic.nix
 
     ../../common/optional/services/backlight.nix
 
     ../../common/optional/services/temperature.nix
     ../../common/optional/services/dev
 
-    ../../common/users/g8-fuentes.nix
+    ../../common/users/g8fuentes.nix
     ../../common/optional/stylix.nix
 
   ];

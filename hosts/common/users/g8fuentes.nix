@@ -8,7 +8,7 @@
 }:
 let
   isDarwin = options ? launchd;
-  username = if isDarwin then "administrador" else "g8-fuentes";
+  username = if isDarwin then "administrador" else "g8fuentes";
 in
 {
   config = lib.mkMerge [
