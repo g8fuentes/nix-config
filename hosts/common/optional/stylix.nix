@@ -26,8 +26,8 @@ in
     override = { };
     targets = {
       console.enable = true;
-      # sem stylix.image (host sem wallpaper) o grub cai no fundo sólido base00
-      grub.useWallpaper = config.stylix.image != null;
+      # tema do grub definido manualmente em hosts/common/optional/boot/grub.nix
+      grub.enable = false;
     };
   };
 

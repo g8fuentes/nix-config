@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  base16Scheme = "${pkgs.base16-schemes}/share/themes/kanagawa.yaml";
+  base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-mirage.yaml";
 
   colors = builtins.listToAttrs (
     map
@@ -22,20 +22,13 @@ let
   );
 in
 {
-  name = "kanagawa";
-  variant = "wave";
+  name = "ayu";
+  variant = "mirage";
   polarity = "dark";
   inherit base16Scheme colors;
   vscode = {
-    extension = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
-      mktplcRef = {
-        publisher = "metaphore";
-        name = "kanagawa-vscode-color-theme";
-        version = "1.2.0";
-        hash = "sha256-5cyVI6mAe+jG+kYQBRkKNzIRDYoY4LpW71yamlNEHRM=";
-      };
-    };
-    colorTheme = "Kanagawa Wave";
+    extension = pkgs.vscode-extensions.teabyii.ayu;
+    colorTheme = "Ayu Mirage";
   };
   monospace = {
     name = "JetBrainsMonoNL Nerd Font";

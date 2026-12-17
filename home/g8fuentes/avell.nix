@@ -3,6 +3,7 @@
 
   imports = [
     ../common/optional/desktop/gnome.nix
+    ../common/optional/desktop/hyprland.nix
 
     ../common/optional/cli
     ../common/optional/neovim

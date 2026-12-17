@@ -5,13 +5,14 @@
     ../../common/optional/hardware/bluetooth.nix
     ../../common/optional/hardware/logitech.nix
 
-    ../../common/optional/hardware/gpu/amd.nix
+    ../../common/optional/hardware/gpu/nvidia-prime.nix
 
     ../../common/optional/boot/grub.nix
 
     ../../common/optional/login/gdm.nix
 
     ../../common/optional/desktop/gnome.nix
+    ../../common/optional/desktop/hyprland.nix
 
     ../../common/optional/services/backlight.nix
 

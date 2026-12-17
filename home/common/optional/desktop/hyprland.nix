@@ -6,11 +6,21 @@
 }:
 let
   term = "kitty";
+
+  # mp4 pra usar de plano de fundo -- troque esse arquivo pelo seu
+  wallpaperVideo = "${config.home.homeDirectory}/Videos/wallpaper.mp4";
+
+  startWallpaper = pkgs.writeShellScript "hyprland-start-wallpaper" ''
+    if [ -f "${wallpaperVideo}" ]; then
+      ${pkgs.mpvpaper}/bin/mpvpaper -o "no-audio-display --loop-file --panscan=1.0" '*' "${wallpaperVideo}"
+    fi
+  '';
 in
 {
   imports = [
     ./common/wayland.nix
   ];
+  home.packages = [ pkgs.mpvpaper ];
   services.gnome-keyring.enable = true;
   wayland.windowManager.hyprland = {
     enable = true;
@@ -62,7 +72,7 @@ in
           natural_scroll = false;
         };
       };
-      # sem wallpaper: fundo sólido base00 (stylix), sem a logo do hyprland
+      # sem wallpaper de video: fundo solido base00 (stylix), sem a logo do hyprland
       misc = {
         disable_hyprland_logo = true;
         disable_splash_rendering = true;
@@ -79,6 +89,8 @@ in
     extraConfig = ''
       $mainMod = SUPER
       $term = ${term}
+
+      exec-once = ${startWallpaper}
 
       windowrule = match:class ^(kitty)$, suppress_event maximize
 

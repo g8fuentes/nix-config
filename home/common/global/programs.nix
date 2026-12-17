@@ -91,6 +91,7 @@ in
       ''
       + lib.optionalString (options ? sops) ''
         export GITHUB_TOKEN=$(cat ${config.sops.secrets.github-token.path})
+        export CLAUDE_CODE_OAUTH_TOKEN=$(cat ${config.sops.secrets.claude-token.path})
       ''
       + ''
         if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then

@@ -20,6 +20,7 @@
       defaultSopsFormat = "yaml";
       secrets = {
         github-token = { };
+        claude-token = { };
       };
     };
   };

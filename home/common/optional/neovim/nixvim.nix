@@ -27,12 +27,9 @@
     nixpkgs.useGlobalPackages = true;
     package = pkgs.neovim-unwrapped;
 
-    colorschemes.kanagawa = {
+    colorschemes.ayu = {
       enable = true;
-      # `theme` só vale quando vim.o.background não está definido; o stylix
-      # define background pela polaridade, então fixa-se também o par dark
-      settings.theme = theme.variant;
-      settings.background.dark = theme.variant;
+      settings.mirage = theme.variant == "mirage";
     };
 
     extraLuaPackages =
