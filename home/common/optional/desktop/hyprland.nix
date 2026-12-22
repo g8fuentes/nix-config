@@ -13,7 +13,8 @@ let
     path = ../../../../wallpapers;
     filter =
       path: type:
-      type == "regular" && builtins.match ".*\\.(mp4|webm|mkv|mov)" (lib.toLower (baseNameOf path)) != null;
+      type == "regular"
+      && builtins.match ".*\\.(mp4|webm|mkv|mov)" (lib.toLower (baseNameOf path)) != null;
   };
 
   # hypr-wallpaper start|next|prev|random|pick
@@ -124,10 +125,10 @@ in
       # cada chave de settings vira hl.<chave>(...); opções vão em hl.config
       config = {
         general = {
-          gaps_in = 8;
-          gaps_out = 16;
-          border_size = 2;
-          "col.active_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base09}ff)";
+          gaps_in = 4;
+          gaps_out = 12;
+          border_size = 3;
+          "col.active_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base0C}ff)";
           "col.inactive_border" = lib.mkForce "rgba(${config.lib.stylix.colors.base0D}ff)";
           resize_on_border = false;
           allow_tearing = false;
