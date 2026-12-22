@@ -10,6 +10,7 @@
 { inputs, outputs }:
 let
   global = ../hosts/common/global;
+  homeModules = import ./homeModules.nix { inherit inputs; };
 
   args =
     specialArgs:
@@ -35,9 +36,13 @@ in
       ++ modules;
     };
 
+  # `homeUsers`: usuarios cujo home-manager roda junto do `darwin-rebuild
+  # switch`, com a mesma config de home/<user>/<hostname>.nix que o
+  # standalone "<user>@<hostname>" usaria.
   darwin =
     {
       hostname,
+      homeUsers ? [ ],
       modules ? [ ],
       specialArgs ? { },
     }:
@@ -46,6 +51,25 @@ in
       modules = [
         global
         ../hosts/darwin/${hostname}
+      ]
+      ++ inputs.nixpkgs.lib.optionals (homeUsers != [ ]) [
+        inputs.home-manager.darwinModules.home-manager
+        {
+          home-manager = {
+            # pkgs próprio do HM: cada usuário já define nixpkgs.config/overlays
+            useGlobalPkgs = false;
+            useUserPackages = true;
+            # arquivos que já existam fora do HM viram *.hm-bak em vez de travar
+            backupFileExtension = "hm-bak";
+            extraSpecialArgs = { inherit inputs outputs; };
+            users = inputs.nixpkgs.lib.genAttrs homeUsers (user: {
+              imports = homeModules {
+                inherit user;
+                host = hostname;
+              };
+            });
+          };
+        }
       ]
       ++ modules;
     };

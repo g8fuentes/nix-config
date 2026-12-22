@@ -69,7 +69,11 @@
         avell = mkHost.nixos { hostname = "avell"; };
       };
 
-      darwinConfigurations.m1 = mkHost.darwin { hostname = "m1"; };
+      # home-manager do administrador roda junto do darwin-rebuild switch
+      darwinConfigurations.m1 = mkHost.darwin {
+        hostname = "m1";
+        homeUsers = [ "administrador" ];
+      };
       darwinPackages = self.darwinConfigurations.m1.pkgs;
 
       homeConfigurations = {
@@ -105,11 +109,8 @@
           sops = false;
         };
 
-        "administrador@m1" = mkHome {
-          user = "administrador";
-          host = "m1";
-          system = "aarch64-darwin";
-        };
+        # administrador@m1 não tem standalone: roda dentro de
+        # darwinConfigurations.m1 (darwin-rebuild switch)
       };
     };
 }
