@@ -19,11 +19,17 @@ in
     base16Scheme = theme.base16Scheme;
     imageScalingMode = "fill";
     fonts.monospace = theme.monospace;
-    cursor = {
-      name = "everforest-cursors";
-      package = pkgs.everforest-cursors;
-      size = 24;
-    };
+    # cursor só existe no Linux: no darwin os targets gtk/x11 marcam
+    # home.pointerCursor como definido sem nome, e a avaliação quebra
+    cursor =
+      if pkgs.stdenv.hostPlatform.isLinux then
+        {
+          name = "everforest-cursors";
+          package = pkgs.everforest-cursors;
+          size = 24;
+        }
+      else
+        null;
     opacity = {
       applications = 1.0;
       terminal = lib.mkDefault 1.0;
