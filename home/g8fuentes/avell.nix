@@ -19,7 +19,7 @@
   stylix.image = theme.wallpaper "avell";
 
   # teclado ABNT2 (pt-br) no hyprland; ele nao le services.xserver.xkb do host
-  wayland.windowManager.hyprland.settings.input = {
+  wayland.windowManager.hyprland.settings.config.input = {
     kb_layout = "br";
     kb_variant = "abnt2";
   };
