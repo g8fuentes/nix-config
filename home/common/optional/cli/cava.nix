@@ -1,7 +1,7 @@
 { config, ... }:
 let
   inherit (config.lib.stylix) colors;
-  # gradiente kanagawa, de baixo (azul) para cima (magenta)
+  # gradiente da paleta do tema, de baixo (azul) para cima (magenta)
   gradient = [
     colors.base0D # azul
     colors.base0C # ciano

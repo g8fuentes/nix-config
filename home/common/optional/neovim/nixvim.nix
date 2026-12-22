@@ -27,9 +27,9 @@
     nixpkgs.useGlobalPackages = true;
     package = pkgs.neovim-unwrapped;
 
-    colorschemes.everforest = {
+    colorschemes.tokyonight = {
       enable = true;
-      settings.background = theme.variant;
+      settings.style = theme.variant;
     };
 
     extraLuaPackages =

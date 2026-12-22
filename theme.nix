@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  base16Scheme = "${pkgs.base16-schemes}/share/themes/everforest-dark-hard.yaml";
+  base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-moon.yaml";
 
   colors = builtins.listToAttrs (
     map
@@ -22,23 +22,21 @@ let
   );
 in
 {
-  name = "everforest";
-  variant = "hard";
+  name = "tokyonight";
+  variant = "moon";
   polarity = "dark";
   inherit base16Scheme colors;
   vscode = {
     # não existe no nixpkgs: baixado direto do Marketplace
     extension = pkgs.vscode-utils.extensionFromVscodeMarketplace {
-      publisher = "sainnhe";
-      name = "everforest";
-      version = "0.3.0";
-      hash = "sha256-nZirzVvM160ZTpBLTimL2X35sIGy5j2LQOok7a2Yc7U=";
+      publisher = "PatrickNasralla";
+      name = "tokyo-night-moon";
+      version = "1.1.5";
+      hash = "sha256-TbvtkBGmFkU/GUyt0so9u09b8DGenPRQpD+zh5nWdCA=";
     };
-    colorTheme = "Everforest Dark";
-    # settings extras da extensão (contraste hard)
-    settings = {
-      "everforest.darkContrast" = "hard";
-    };
+    colorTheme = "Tokyo Night Moon";
+    # settings extras da extensão
+    settings = { };
   };
   monospace = {
     name = "JetBrainsMonoNL Nerd Font";

@@ -24,8 +24,8 @@ in
     cursor =
       if pkgs.stdenv.hostPlatform.isLinux then
         {
-          name = "everforest-cursors";
-          package = pkgs.everforest-cursors;
+          name = "Bibata-Modern-Classic";
+          package = pkgs.bibata-cursors;
           size = 24;
         }
       else
