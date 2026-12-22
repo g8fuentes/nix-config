@@ -8,7 +8,7 @@
 {
   programs.rofi = {
     enable = true;
-    terminal = "kitty";
+    settings.terminal = "kitty";
     theme = (import ./theme.nix { inherit config lib; });
     # plugins de verdade (modi .so, carregados pelo wrapper do rofi)
     plugins = with pkgs; [

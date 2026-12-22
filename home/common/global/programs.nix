@@ -47,9 +47,70 @@ in
 
     fastfetch = {
       enable = true;
-      settings = {
-        logo.type = "small";
-      };
+      # Linux: config padrão (detecção automática da distro, logo pequeno).
+      # macOS: versão alternativa com logo da Apple e só módulos que
+      # funcionam no Darwin (sem WM/DE/init system, com chip/bateria/display).
+      settings =
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          {
+            logo = {
+              source = "macos_small";
+              padding.top = 1;
+            };
+            display.separator = "  ";
+            modules = [
+              "title"
+              "separator"
+              "os"
+              "host"
+              "kernel"
+              "uptime"
+              "packages"
+              "shell"
+              "terminal"
+              "display"
+              "cpu"
+              "gpu"
+              "memory"
+              "disk"
+              "battery"
+              "localip"
+              "break"
+              "colors"
+            ];
+          }
+        else
+          {
+            # Sem `modules` explícito o fastfetch pode mostrar só o logo,
+            # por isso a lista de módulos é definida aqui.
+            logo = {
+              source = "nixos";
+              padding.top = 1;
+            };
+            display.separator = "  ";
+            modules = [
+              "title"
+              "separator"
+              "os"
+              "host"
+              "kernel"
+              "uptime"
+              "packages"
+              "shell"
+              "display"
+              "wm"
+              "terminal"
+              "cpu"
+              "gpu"
+              "memory"
+              "swap"
+              "disk"
+              "battery"
+              "localip"
+              "break"
+              "colors"
+            ];
+          };
     };
 
     git = {
@@ -91,7 +152,6 @@ in
       ''
       + lib.optionalString (options ? sops) ''
         export GITHUB_TOKEN=$(cat ${config.sops.secrets.github-token.path})
-        export CLAUDE_CODE_OAUTH_TOKEN=$(cat ${config.sops.secrets.claude-token.path})
       ''
       + ''
         if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then

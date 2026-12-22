@@ -11,6 +11,11 @@
         layer = "top";
         position = "top";
         exclusive = true;
+        # barra "flutuante": desgrudada das bordas da tela
+        margin-top = 8;
+        margin-bottom = 0;
+        margin-left = 12;
+        margin-right = 12;
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ ];
         modules-right = [
@@ -173,11 +178,19 @@
           font-size: 12px;
       }
 
+      /* a janela em si fica invisível; cada grupo de módulos vira um "widget" */
       window#waybar {
-          /* semi-transparente; o blur fica a cargo do layerrule do hyprland */
-          background: alpha(#${config.lib.stylix.colors.base00}, 0.78);
+          background: transparent;
           color: #${config.lib.stylix.colors.base0C};
-          border-radius: 0px;
+      }
+
+      /* ilhas flutuantes (o blur do hyprland respeita o ignore_alpha do layerrule) */
+      .modules-left,
+      .modules-right {
+          background: alpha(#${config.lib.stylix.colors.base00}, 0.78);
+          border: 2px solid alpha(#${config.lib.stylix.colors.base0D}, 0.6);
+          border-radius: 12px;
+          padding: 0 6px;
       }
 
       #cpu,
@@ -203,8 +216,7 @@
         background-color: transparent;
         padding: 0 4px;
         margin: 0 2px;
-        border-radius: 0px;
-
+        border-radius: 8px;
       }
 
       #workspaces button.active {
@@ -268,7 +280,7 @@
 
       #clock {
         color: #${config.lib.stylix.colors.base0C};
-        margin-right: 12px;
+        margin-right: 4px;
       }
     '';
   };

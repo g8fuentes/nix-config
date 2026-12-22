@@ -7,20 +7,104 @@
 let
   term = "kitty";
 
-  # mp4 pra usar de plano de fundo -- troque esse arquivo pelo seu
-  wallpaperVideo = "${config.home.homeDirectory}/Videos/wallpaper.mp4";
+  # vídeos (mp4/webm/mkv/mov) de nix-config/wallpapers, copiados pro nix store
+  wallpaperDir = builtins.path {
+    name = "video-wallpapers";
+    path = ../../../../wallpapers;
+    filter =
+      path: type:
+      type == "regular" && builtins.match ".*\\.(mp4|webm|mkv|mov)" (lib.toLower (baseNameOf path)) != null;
+  };
 
-  startWallpaper = pkgs.writeShellScript "hyprland-start-wallpaper" ''
-    if [ -f "${wallpaperVideo}" ]; then
-      ${pkgs.mpvpaper}/bin/mpvpaper -o "no-audio-display --loop-file --panscan=1.0" '*' "${wallpaperVideo}"
-    fi
-  '';
+  # hypr-wallpaper start|next|prev|random|pick
+  # troca o vídeo em tempo real via socket IPC do mpv; se o mpvpaper não
+  # estiver rodando (ou o socket não responder), reinicia ele com o vídeo novo
+  hyprWallpaper = pkgs.writeShellApplication {
+    name = "hypr-wallpaper";
+    runtimeInputs = with pkgs; [
+      mpvpaper
+      socat
+      jq
+      findutils
+      coreutils
+      procps
+      util-linux
+      libnotify
+    ];
+    text = ''
+      dir="''${WALLPAPER_DIR:-${wallpaperDir}}"
+      state_dir="''${XDG_STATE_HOME:-$HOME/.local/state}/hypr-wallpaper"
+      state="$state_dir/current"
+      sock="''${XDG_RUNTIME_DIR:-/tmp}/mpvpaper.sock"
+      mpv_opts="no-audio-display --loop-file --panscan=1.0 --input-ipc-server=$sock"
+      cmd="''${1:-next}"
+
+      mkdir -p "$state_dir"
+      mapfile -t files < <(find -L "$dir" -maxdepth 1 -type f \
+        \( -iname '*.mp4' -o -iname '*.webm' -o -iname '*.mkv' -o -iname '*.mov' \) | sort)
+      n=''${#files[@]}
+      if [ "$n" -eq 0 ]; then
+        notify-send -a wallpaper "Nenhum vídeo em $dir" || true
+        exit 1
+      fi
+
+      current=""
+      [ -f "$state" ] && current="$(cat "$state")"
+      idx=-1
+      for i in "''${!files[@]}"; do
+        if [ "''${files[$i]}" = "$current" ]; then idx=$i; break; fi
+      done
+
+      case "$cmd" in
+        start)
+          if [ "$idx" -ge 0 ]; then target="$current"; else target="''${files[0]}"; fi
+          ;;
+        next) target="''${files[$(( (idx + 1) % n ))]}" ;;
+        prev)
+          [ "$idx" -lt 0 ] && idx=0
+          target="''${files[$(( (idx - 1 + n) % n ))]}"
+          ;;
+        random) target="''${files[$(( RANDOM % n ))]}" ;;
+        pick)
+          choice="$(for f in "''${files[@]}"; do basename "$f"; done \
+            | rofi -dmenu -i -p wallpaper)" || exit 0
+          [ -n "$choice" ] || exit 0
+          target="$dir/$choice"
+          ;;
+        *)
+          echo "uso: hypr-wallpaper start|next|prev|random|pick" >&2
+          exit 2
+          ;;
+      esac
+
+      printf '%s\n' "$target" > "$state"
+
+      if [ "$cmd" = start ]; then
+        pkill -f "/bin/mpvpaper " || true
+        exec mpvpaper -o "$mpv_opts" '*' "$target"
+      fi
+
+      if [ -S "$sock" ] && pgrep -f "/bin/mpvpaper " >/dev/null \
+        && jq -nc --arg f "$target" '{command: ["loadfile", $f, "replace"]}' \
+          | socat - "UNIX-CONNECT:$sock" >/dev/null 2>&1; then
+        :
+      else
+        pkill -f "/bin/mpvpaper " || true
+        setsid -f mpvpaper -o "$mpv_opts" '*' "$target" >/dev/null 2>&1
+      fi
+
+      notify-send -a wallpaper -t 1500 "Wallpaper" "$(basename "$target")" || true
+    '';
+  };
 in
 {
   imports = [
     ./common/wayland.nix
   ];
-  home.packages = [ pkgs.mpvpaper ];
+  home.packages = [
+    pkgs.mpvpaper
+    hyprWallpaper
+  ];
   services.gnome-keyring.enable = true;
   wayland.windowManager.hyprland = {
     enable = true;
@@ -90,9 +174,10 @@ in
       $mainMod = SUPER
       $term = ${term}
 
-      exec-once = ${startWallpaper}
+      exec-once = ${lib.getExe hyprWallpaper} start
 
       windowrule = match:class ^(kitty)$, suppress_event maximize
+      windowrule = match:class ^(kitty)$, opacity 0.85 0.85
 
       # waybar translúcida: blur só onde a barra tem fundo (namespace = bar "name")
       layerrule = match:namespace ^(waybar|top)$, blur true
@@ -182,6 +267,12 @@ in
       bind = $mainMod SHIFT, f, exec, ${term} -e yazi
 
       bind = ALT, Space, exec, hyprctl switchxkblayout all next
+
+      # wallpapers em vídeo (nix-config/wallpapers)
+      bind = $mainMod CTRL, right, exec, ${lib.getExe hyprWallpaper} next
+      bind = $mainMod CTRL, left, exec, ${lib.getExe hyprWallpaper} prev
+      bind = $mainMod CTRL, r, exec, ${lib.getExe hyprWallpaper} random
+      bind = $mainMod, W, exec, ${lib.getExe hyprWallpaper} pick
 
     '';
   };

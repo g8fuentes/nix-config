@@ -10,7 +10,7 @@
   home = {
     username = lib.mkDefault "g8fuentes";
     homeDirectory = lib.mkDefault "/home/${config.home.username}";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
   };
 
   nix = {

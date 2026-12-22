@@ -109,7 +109,8 @@ in
           "editor.defaultFormatter" = "esbenp.prettier-vscode";
         };
 
-      };
+      }
+      // theme.vscode.settings;
     };
 
   };

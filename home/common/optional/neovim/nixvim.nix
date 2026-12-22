@@ -27,9 +27,9 @@
     nixpkgs.useGlobalPackages = true;
     package = pkgs.neovim-unwrapped;
 
-    colorschemes.ayu = {
+    colorschemes.everforest = {
       enable = true;
-      settings.mirage = theme.variant == "mirage";
+      settings.background = theme.variant;
     };
 
     extraLuaPackages =

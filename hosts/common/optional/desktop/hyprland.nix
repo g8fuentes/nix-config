@@ -13,7 +13,7 @@
     systemPackages = (with pkgs; [ xdg-utils ]);
 
     etc."greetd/environments".text = ''
-      Hyprland  
+      start-hyprland
     '';
   };
 

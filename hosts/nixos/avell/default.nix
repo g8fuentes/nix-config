@@ -9,9 +9,8 @@
 
     ../../common/optional/boot/grub.nix
 
-    ../../common/optional/login/gdm.nix
+    ../../common/optional/login/greet
 
-    ../../common/optional/desktop/gnome.nix
     ../../common/optional/desktop/hyprland.nix
 
     ../../common/optional/services/backlight.nix
@@ -24,8 +23,9 @@
 
   ];
 
-  console.keyMap = "us";
-  services.xserver.xkb.layout = "us";
+  console.keyMap = "br-abnt2";
+  services.xserver.xkb.layout = "br";
+  services.xserver.xkb.variant = "abnt2";
 
   stylix.image = theme.wallpaper "avell";
   networking.hostName = "avell";

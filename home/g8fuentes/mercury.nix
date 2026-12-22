@@ -22,5 +22,5 @@
 
   stylix.image = theme.wallpaper "mercury";
 
-  programs.zsh.shellAliases.up = lib.mkForce "nix run home-manager/release-26.05 -- switch --flake ~/nix-config#g8fuentes@mercury";
+  programs.zsh.shellAliases.up = lib.mkForce "nix run home-manager/release-26.11 -- switch --flake ~/nix-config#g8fuentes@mercury";
 }

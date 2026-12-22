@@ -1,5 +1,7 @@
 { inputs, outputs, lib, config, pkgs, ... }:
-let modifier = config.wayland.windowManager.sway.config.modifier;
+let
+  modifier = config.wayland.windowManager.sway.config.modifier;
+  c = config.lib.stylix.colors.withHashtag;
 in {
 
   wayland.windowManager.sway = {
@@ -57,44 +59,44 @@ in {
       modifier = "Mod4";
       bars = [ ];
       colors = {
-        background = "#1a1b26";
+        background = c.base00;
         focused = {
-          border = "#2ac3de";
-          background = "#1a1b26";
-          text = "#ffffff";
-          indicator = "#2ac3de";
-          childBorder = "#2ac3de";
+          border = c.base0D;
+          background = c.base00;
+          text = c.base05;
+          indicator = c.base0D;
+          childBorder = c.base0D;
         };
         focusedInactive = {
-          border = "#565f89";
-          background = "#1a1b26";
-          text = "#ffffff";
-          indicator = "#565f89";
-          childBorder = "#565f89";
+          border = c.base03;
+          background = c.base00;
+          text = c.base05;
+          indicator = c.base03;
+          childBorder = c.base03;
 
         };
         placeholder = {
-          border = "#565f89";
-          background = "#1a1b26";
-          text = "#565f89";
-          indicator = "#565f89";
-          childBorder = "#565f89";
+          border = c.base03;
+          background = c.base00;
+          text = c.base03;
+          indicator = c.base03;
+          childBorder = c.base03;
 
         };
         unfocused = {
-          border = "#565f89";
-          background = "#1a1b26";
-          text = "#565f89";
-          indicator = "#565f89";
-          childBorder = "#565f89";
+          border = c.base03;
+          background = c.base00;
+          text = c.base03;
+          indicator = c.base03;
+          childBorder = c.base03;
 
         };
         urgent = {
-          border = "#f7768e";
-          background = "#1a1b26";
-          text = "#f7768e";
-          indicator = "#f7768e";
-          childBorder = "#f7768e";
+          border = c.base08;
+          background = c.base00;
+          text = c.base08;
+          indicator = c.base08;
+          childBorder = c.base08;
 
         };
       };

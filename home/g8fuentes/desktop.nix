@@ -123,7 +123,7 @@ in
       codeSettings="$(/bin/wslpath "$appDataRoaming")/Code/User/settings.json"
       if [ -f "$codeSettings" ]; then
         [ -f "$codeSettings.g8-backup" ] || run cp "$codeSettings" "$codeSettings.g8-backup"
-        if updated=$(${pkgs.jq}/bin/jq --arg theme ${lib.escapeShellArg theme.vscode.colorTheme} '."workbench.colorTheme" = $theme' "$codeSettings"); then
+        if updated=$(${pkgs.jq}/bin/jq --arg theme ${lib.escapeShellArg theme.vscode.colorTheme} --argjson extra ${lib.escapeShellArg (builtins.toJSON theme.vscode.settings)} '."workbench.colorTheme" = $theme | . + $extra' "$codeSettings"); then
           if [ -z "''${DRY_RUN:-}" ]; then
             printf '%s\n' "$updated" > "$codeSettings"
           fi

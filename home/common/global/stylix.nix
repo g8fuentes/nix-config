@@ -20,8 +20,8 @@ in
     imageScalingMode = "fill";
     fonts.monospace = theme.monospace;
     cursor = {
-      name = "phinger-cursors-dark";
-      package = pkgs.phinger-cursors;
+      name = "everforest-cursors";
+      package = pkgs.everforest-cursors;
       size = 24;
     };
     opacity = {
@@ -41,9 +41,10 @@ in
       gnome.enable = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) true;
       gtk.enable = true;
       hyprland.enable = true;
-      # sem stylix.image (host sem wallpaper) não se sobe daemon de wallpaper
-      hyprland.hyprpaper.enable = config.stylix.image != null;
-      hyprpaper.enable = config.stylix.image != null;
+      # wallpaper do hyprland é vídeo (mpvpaper, ver desktop/hyprland.nix):
+      # hyprpaper desligado
+      hyprland.hyprpaper.enable = false;
+      hyprpaper.enable = false;
       kde.enable = true;
       kitty.enable = true;
       mpv.enable = true;

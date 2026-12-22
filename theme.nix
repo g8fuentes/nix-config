@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-mirage.yaml";
+  base16Scheme = "${pkgs.base16-schemes}/share/themes/everforest-dark-hard.yaml";
 
   colors = builtins.listToAttrs (
     map
@@ -22,13 +22,23 @@ let
   );
 in
 {
-  name = "ayu";
-  variant = "mirage";
+  name = "everforest";
+  variant = "hard";
   polarity = "dark";
   inherit base16Scheme colors;
   vscode = {
-    extension = pkgs.vscode-extensions.teabyii.ayu;
-    colorTheme = "Ayu Mirage";
+    # não existe no nixpkgs: baixado direto do Marketplace
+    extension = pkgs.vscode-utils.extensionFromVscodeMarketplace {
+      publisher = "sainnhe";
+      name = "everforest";
+      version = "0.3.0";
+      hash = "sha256-nZirzVvM160ZTpBLTimL2X35sIGy5j2LQOok7a2Yc7U=";
+    };
+    colorTheme = "Everforest Dark";
+    # settings extras da extensão (contraste hard)
+    settings = {
+      "everforest.darkContrast" = "hard";
+    };
   };
   monospace = {
     name = "JetBrainsMonoNL Nerd Font";

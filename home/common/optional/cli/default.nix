@@ -10,6 +10,7 @@
     ./aerc.nix
     ./cava.nix
     ./ncspot.nix
+    ./ytm.nix
   ];
   programs = {
     bat = {
