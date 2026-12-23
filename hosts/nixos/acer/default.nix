@@ -7,7 +7,7 @@
 
     ../../common/optional/hardware/gpu/amd.nix
 
-    ../../common/optional/boot/grub.nix
+    ../../common/optional/boot/systemd-boot.nix
 
     ../../common/optional/desktop/gnome.nix
 
