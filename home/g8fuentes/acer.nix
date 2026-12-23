@@ -2,10 +2,9 @@
 {
 
   imports = [
-    ../common/optional/desktop/cosmic.nix
+    ../common/optional/desktop/gnome.nix
 
-    ../common/optional/browsers/qutebrowser.nix
-    ../common/optional/browsers/firefox.nix
+    ../common/optional/browsers/vivaldi.nix
     ../common/optional/terminals/kitty.nix
     ../common/optional/cli
     ../common/optional/neovim
@@ -15,5 +14,5 @@
 
   ];
 
-  # layout do teclado vem do host (services.xserver.xkb), o cosmic-comp le dali
+  # layout do teclado vem do host (services.xserver.xkb)
 }

@@ -4,9 +4,7 @@
   imports = [
     ../common/optional/desktop/hyprland.nix
 
-    ../common/optional/browsers/qutebrowser.nix
-    ../common/optional/browsers/firefox.nix
-    ../common/optional/browsers/chromium.nix
+    ../common/optional/browsers/vivaldi.nix
     ../common/optional/terminals/kitty.nix
     ../common/optional/cli
     ../common/optional/neovim

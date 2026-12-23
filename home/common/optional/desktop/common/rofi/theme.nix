@@ -3,39 +3,41 @@ let
   inherit (config.lib.formats.rasi) mkLiteral;
   c = config.lib.stylix.colors;
 
-  accent = mkLiteral "#${c.base0D}";
-  bg = mkLiteral "#${c.base00}";
-  surface = mkLiteral "#${c.base01}";
-  surfaceAlt = mkLiteral "#${c.base02}";
+  # mesma linguagem visual da waybar/dunst: fundo base00 a 78%,
+  # borda base0D a 60%, destaque ciano base0C
+  bg = mkLiteral "#${c.base00}c7";
+  border = mkLiteral "#${c.base0D}99";
+  accent = mkLiteral "#${c.base0C}";
+  selected = mkLiteral "#${c.base02}99";
   fg = mkLiteral "#${c.base05}";
-  muted = mkLiteral "#${c.base04}";
+  muted = mkLiteral "#${c.base03}";
   transparent = mkLiteral "transparent";
 in
 {
   "*" = {
+    background-color = lib.mkForce transparent;
+    text-color = lib.mkForce fg;
     border-radius = mkLiteral "0px";
   };
 
   "configuration" = {
     modi = "drun,run,window";
     show-icons = true;
-    # o icone vem do element-icon, o texto fica só com o nome
     drun-display-format = "{name}";
     drun-match-fields = "name,generic,exec,categories,keywords";
     location = 0;
     disable-history = false;
     hide-scrollbar = true;
-    display-drun = "  Apps";
-    display-run = "  Run";
-    display-window = "  Windows";
-    sidebar-mode = true;
+    sidebar-mode = false;
   };
 
   "window" = {
-    width = mkLiteral "1100px";
+    width = mkLiteral "520px";
+    padding = mkLiteral "10px";
     border = mkLiteral "2px";
-    border-radius = mkLiteral "18px";
-    border-color = accent;
+    border-radius = mkLiteral "12px";
+    border-color = lib.mkForce border;
+    background-color = lib.mkForce bg;
   };
 
   "mainbox" = {
@@ -43,120 +45,77 @@ in
       "inputbar"
       "message"
       "listview"
-      "mode-switcher"
     ];
-    padding = mkLiteral "24px";
-    spacing = mkLiteral "20px";
-    background-color = transparent;
+    spacing = mkLiteral "8px";
   };
 
-  # ---- busca -------------------------------------------------------------
+  # ---- busca: só um "›" e o texto ---------------------------------------
   "inputbar" = {
     children = map mkLiteral [
-      "prompt"
+      "textbox-prompt-colon"
       "entry"
     ];
-    padding = mkLiteral "14px 18px";
-    spacing = mkLiteral "14px";
-    border-radius = mkLiteral "14px";
-    background-color = surface;
-  };
-
-  "prompt" = {
-    enabled = true;
-    padding = mkLiteral "0px";
-    margin = mkLiteral "0px";
-    text-color = lib.mkForce accent;
-    vertical-align = mkLiteral "0.5";
-  };
-
-  "entry" = {
-    padding = mkLiteral "0px";
-    margin = mkLiteral "0px";
-    text-color = lib.mkForce fg;
-    vertical-align = mkLiteral "0.5";
-    placeholder = "Buscar...";
-    placeholder-color = muted;
-    background-color = transparent;
+    padding = mkLiteral "4px 6px";
+    spacing = mkLiteral "8px";
   };
 
   "textbox-prompt-colon" = {
     expand = false;
-    str = "";
+    str = "›";
+    text-color = lib.mkForce accent;
   };
 
-  # ---- grid de icones ----------------------------------------------------
+  "entry" = {
+    placeholder = "";
+    cursor = mkLiteral "text";
+  };
+
+  # ---- lista enxuta -----------------------------------------------------
   "listview" = {
-    columns = 5;
-    lines = 3;
-    fixed-height = true;
-    cycle = false;
+    columns = 1;
+    lines = 8;
+    fixed-height = false;
     dynamic = true;
-    spacing = mkLiteral "12px";
-    padding = mkLiteral "0px";
-    margin = mkLiteral "0px";
-    border = mkLiteral "0px";
-    background-color = transparent;
+    cycle = true;
+    spacing = mkLiteral "2px";
+    scrollbar = false;
   };
 
-  # orientation vertical = icone grande em cima, nome embaixo (tipo launcher)
   "element" = {
-    orientation = mkLiteral "vertical";
-    padding = mkLiteral "18px 10px";
+    padding = mkLiteral "5px 8px";
     spacing = mkLiteral "10px";
-    border-radius = mkLiteral "14px";
+    border-radius = mkLiteral "8px";
     cursor = mkLiteral "pointer";
   };
 
-  "element selected.normal" = {
-    background-color = lib.mkForce surfaceAlt;
-    text-color = lib.mkForce fg;
+  # rofi pinta normal/alternate/active/urgent; deixa tudo transparente
+  "element normal.normal, element alternate.normal, element normal.active, element alternate.active" =
+    {
+      background-color = lib.mkForce transparent;
+      text-color = lib.mkForce fg;
+    };
+
+  "element selected.normal, element selected.active" = {
+    background-color = lib.mkForce selected;
+    text-color = lib.mkForce accent;
   };
 
   "element-icon" = {
-    size = mkLiteral "52px";
-    horizontal-align = mkLiteral "0.5";
+    size = mkLiteral "18px";
+    vertical-align = mkLiteral "0.5";
   };
 
   "element-text" = {
-    horizontal-align = mkLiteral "0.5";
+    text-color = mkLiteral "inherit";
     vertical-align = mkLiteral "0.5";
-  };
-
-  # ---- abas de modo ------------------------------------------------------
-  "mode-switcher" = {
-    spacing = mkLiteral "10px";
-    background-color = transparent;
-  };
-
-  "button" = {
-    padding = mkLiteral "10px 18px";
-    border-radius = mkLiteral "12px";
-    background-color = surface;
-    text-color = lib.mkForce muted;
-    cursor = mkLiteral "pointer";
-    vertical-align = mkLiteral "0.5";
-    horizontal-align = mkLiteral "0.5";
-  };
-
-  "button selected" = {
-    background-color = lib.mkForce accent;
-    text-color = lib.mkForce bg;
+    highlight = mkLiteral "bold";
   };
 
   "message" = {
-    padding = mkLiteral "12px";
-    border-radius = mkLiteral "12px";
-    background-color = surface;
+    padding = mkLiteral "4px 6px";
   };
 
   "textbox" = {
-    padding = mkLiteral "0px";
-    margin = mkLiteral "0px";
-    text-color = lib.mkForce fg;
-  };
-
-  "scrollbar" = {
-    width = mkLiteral "0px";
+    text-color = lib.mkForce muted;
   };
 }

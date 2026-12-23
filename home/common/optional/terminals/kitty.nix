@@ -1,4 +1,7 @@
-{ ... }: {
+{ ... }:
+{
+  # a transparência do kitty vem do Hyprland (window rule em
+  # desktop/hyprland.nix), não do background_opacity do kitty
   programs.kitty = {
     enable = true;
     shellIntegration.enableZshIntegration = true;
@@ -8,7 +11,6 @@
       initial_window_height = 400;
       disable_ligatures = "never";
       window_padding_width = "4 3 2";
-
     };
   };
 }

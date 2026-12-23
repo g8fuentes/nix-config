@@ -26,22 +26,9 @@ in
         extraGroups = [
           "networkmanager"
           "wheel"
-          "sudo"
           "video"
           "docker"
-          "podman"
-          "adbusers"
           "input"
-          "vboxusers"
-          "nextcloud"
-          "vaultwarden"
-          "storage"
-          "libvirtd"
-          "cloudflared"
-          "media"
-          "writefreely"
-          "caddy"
-          "tailscale"
         ];
         shell = pkgs.zsh;
       };
@@ -192,6 +179,7 @@ in
           "caffeine"
           "microsoft-teams"
           "pika"
+          "vivaldi"
           "obs"
         ];
       };

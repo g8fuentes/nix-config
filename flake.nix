@@ -19,15 +19,6 @@
     sops-nix.url = "github:Mic92/sops-nix";
     ytm-cli.url = "github:g8fuentes/ytm-cli";
     ytm-cli.inputs.nixpkgs.follows = "nixpkgs";
-
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    zen-browser.url = "github:0xc000022070/zen-browser-flake";
-    zen-browser.inputs.nixpkgs.follows = "nixpkgs-unstable";
-
   };
 
   outputs =
@@ -50,7 +41,6 @@
     {
       lib = import ./lib { inherit (nixpkgs) lib; };
       overlays = import ./overlays { inherit inputs outputs; };
-      packages = forEachPkgs (pkgs: import ./pkgs { inherit pkgs; });
       devShells = forEachPkgs (pkgs: import ./shell.nix { inherit pkgs; });
 
       nixosConfigurations = {

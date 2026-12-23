@@ -140,8 +140,8 @@ in
           inactive_opacity = 1.0;
           blur = {
             enabled = true;
-            size = 2;
-            passes = 3;
+            size = 3;
+            passes = 2; # raio efetivo ≈ size·2^passes: 12 (antes 2·2³ = 16)
             vibrancy = 0.1696;
           };
         };
@@ -190,13 +190,15 @@ in
         name = "kitty",
         match = { class = "^(kitty)$" },
         suppress_event = "maximize",
-        opacity = "0.85 0.85",
+        -- transparência do terminal feita pelo compositor (janela inteira,
+        -- inclusive padding e programas que pintam o próprio fundo)
+        opacity = "0.80 0.80",
       })
 
-      -- waybar translúcida: blur só onde a barra tem fundo (namespace = bar "name")
+      -- waybar, dunst e rofi translúcidos: blur só onde há fundo (namespace = bar "name" / "notifications" / "rofi")
       hl.layer_rule({
         name = "waybar-blur",
-        match = { namespace = "^(waybar|top)$" },
+        match = { namespace = "^(waybar|top|notifications|rofi)$" },
         blur = true,
         ignore_alpha = 0.5,
       })
@@ -261,9 +263,7 @@ in
       hl.bind(mainMod .. " + F12", exec("rofi -show p -modi p:rofi-power-menu -lines 6"))
 
       hl.bind(mainMod .. " + SHIFT + P", exec("${pkgs.hyprpicker}/bin/hyprpicker -a"))
-      hl.bind(mainMod .. " + SHIFT + B", exec("qutebrowser"))
-      hl.bind(mainMod .. " + CTRL + B",  exec("chromium"))
-      hl.bind(mainMod .. " + SHIFT + M", exec(term .. " -e ncspot"))
+      hl.bind(mainMod .. " + SHIFT + B", exec("vivaldi"))
       hl.bind(mainMod .. " + SHIFT + E", exec(term .. " -e nvim"))
       hl.bind(mainMod .. " + SHIFT + F", exec(term .. " -e yazi"))
 

@@ -24,7 +24,8 @@ in
       input.method = "pulse";
       output.method = "ncurses";
       color = {
-        background = "'#${colors.base00}'";
+        # sem cor de fundo: respeita a transparência do terminal
+        background = "default";
         foreground = "'#${colors.base0D}'";
         gradient = 1;
         gradient_count = builtins.length gradient;

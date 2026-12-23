@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   pkgs,
   theme,
@@ -8,7 +7,6 @@
 }:
 let
   waylandArgs = "--enable-features=UseOzonePlatform --ozone-platform=wayland";
-  wallpaper = theme.wallpaper "desktop";
   vscodeExt = theme.vscode.extension;
   winSystem = "/mnt/c/Windows/System32";
   c = config.lib.stylix.colors.withHashtag;
@@ -37,30 +35,13 @@ let
       brightWhite = c.base06;
     }
   );
-  zenProfile = config.programs.zen-browser.profiles.windows;
-  zenUserJs = pkgs.writeText "zen-user.js" (
-    lib.concatStrings (
-      lib.mapAttrsToList (name: value: "user_pref(${builtins.toJSON name}, ${builtins.toJSON value});\n") (
-        lib.filterAttrs (name: _: !lib.hasPrefix "font." name) zenProfile.settings
-      )
-    )
-  );
-  zenUserChrome = pkgs.writeText "userChrome.css" zenProfile.userChrome;
-  zenUserContent = pkgs.writeText "userContent.css" zenProfile.userContent;
 in
 {
   imports = [
     ../common/optional/cli
     ../common/optional/neovim
     ../common/optional/dev
-    inputs.zen-browser.homeModules.default
   ];
-
-  programs.zen-browser = {
-    enable = false;
-    profiles.windows = { };
-  };
-  stylix.targets.zen-browser.profileNames = [ "windows" ];
 
   nixpkgs.config = {
     chromium.commandLineArgs = waylandArgs;
@@ -70,22 +51,7 @@ in
 
   home.activation.applyWindowsTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     winEnv() { (cd /mnt/c && ${winSystem}/cmd.exe /c "echo %$1%" 2>/dev/null | tr -d '\r'); }
-    profile=$(winEnv USERPROFILE) || profile=""
     localAppData=$(winEnv LOCALAPPDATA) || localAppData=""
-
-    if [ -n "$profile" ]; then
-      dest="$(/bin/wslpath "$profile")/Pictures/g8-space/wallpaper.png"
-      run install -Dm644 ${wallpaper} "$dest"
-      winPath=$(/bin/wslpath -w "$dest")
-      run ${winSystem}/WindowsPowerShell/v1.0/powershell.exe -NoProfile -NonInteractive -Command "
-        Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name WallpaperStyle -Value 10;
-        Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name TileWallpaper -Value 0;
-        Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class G8Wallpaper { [DllImport(\"user32.dll\", CharSet = CharSet.Unicode)] public static extern int SystemParametersInfo(int a, int b, string c, int d); }';
-        [G8Wallpaper]::SystemParametersInfo(20, 0, '$winPath', 3) | Out-Null
-      "
-    else
-      warnEcho "Windows interop unavailable; Windows wallpaper not applied"
-    fi
 
     if [ -n "$localAppData" ]; then
       appData=$(/bin/wslpath "$localAppData")
@@ -134,33 +100,6 @@ in
       fi
     else
       warnEcho "VSCode for Windows not found; VSCode theme not applied"
-    fi
-
-    if [ -n "$appDataRoaming" ]; then
-      zenDir="$(/bin/wslpath "$appDataRoaming")/zen"
-      if [ -f "$zenDir/profiles.ini" ]; then
-        sed -n 's/^Path=//p' "$zenDir/profiles.ini" | tr -d '\r' | while IFS= read -r profilePath; do
-          case "$profilePath" in
-            *:*) profileDir=$(/bin/wslpath "$profilePath") ;;
-            *) profileDir="$zenDir/$profilePath" ;;
-          esac
-          [ -f "$profileDir/prefs.js" ] || continue
-          run install -Dm644 ${zenUserChrome} "$profileDir/chrome/userChrome.css"
-          run install -Dm644 ${zenUserContent} "$profileDir/chrome/userContent.css"
-          userJs="$profileDir/user.js"
-          kept=""
-          [ -f "$userJs" ] && kept=$(sed '/^\/\/ g8-space:begin$/,/^\/\/ g8-space:end$/d' "$userJs")
-          if [ -z "''${DRY_RUN:-}" ]; then
-            {
-              [ -n "$kept" ] && printf '%s\n' "$kept"
-              echo '// g8-space:begin'
-              cat ${zenUserJs}
-              echo '// g8-space:end'
-            } > "$userJs"
-          fi
-          verboseEcho "Zen theme applied to $profileDir"
-        done
-      fi
     fi
   '';
 }

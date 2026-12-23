@@ -35,7 +35,9 @@ in
   ];
 
   programs = {
-
+    claude-code = {
+      enable = true;
+    };
     gh = {
       enable = true;
       gitCredentialHelper.enable = true;
@@ -47,9 +49,9 @@ in
 
     fastfetch = {
       enable = true;
-      # Linux: config padrão (detecção automática da distro, logo pequeno).
+      # Linux: config padrão (logo NixOS_small: floco compacto, ~14x7).
       # macOS: versão alternativa com logo da Apple e só módulos que
-      # funcionam no Darwin (sem WM/DE/init system, com chip/bateria/display).
+      # funcionam no Darwin. Listas curtas para casar com a altura do logo.
       settings =
         if pkgs.stdenv.hostPlatform.isDarwin then
           {
@@ -63,20 +65,11 @@ in
               "separator"
               "os"
               "host"
-              "kernel"
               "uptime"
               "packages"
               "shell"
-              "terminal"
-              "display"
               "cpu"
-              "gpu"
               "memory"
-              "disk"
-              "battery"
-              "localip"
-              "break"
-              "colors"
             ];
           }
         else
@@ -84,7 +77,8 @@ in
             # Sem `modules` explícito o fastfetch pode mostrar só o logo,
             # por isso a lista de módulos é definida aqui.
             logo = {
-              source = "nixos";
+              # NixOS_small: ~metade do NixOS2 (14x7 vs 32x17)
+              source = "NixOS_small";
               padding.top = 1;
             };
             display.separator = "  ";
@@ -92,23 +86,12 @@ in
               "title"
               "separator"
               "os"
-              "host"
               "kernel"
               "uptime"
               "packages"
-              "shell"
-              "display"
               "wm"
-              "terminal"
               "cpu"
-              "gpu"
               "memory"
-              "swap"
-              "disk"
-              "battery"
-              "localip"
-              "break"
-              "colors"
             ];
           };
     };
@@ -163,11 +146,6 @@ in
         pick = "hyprpicker -a";
         clock = "clock-rs";
         matrix = "cmatrix -b -f -C red";
-        climabauru = "girouette -q -c '1h' -L 'pt_BR' -l 'Bauru' -u metric";
-        climasp = "girouette -q -c '1h' -L 'pt_BR' -l 'São Paulo' -u metric";
-        torrent = "rtorrent";
-        feed = "tuifeed";
-        mail = "aerc";
         mixer = "pulsemixer";
 
         rotate = "echo 0 | sudo tee /sys/class/graphics/fbcon/rotate_all";
@@ -176,8 +154,6 @@ in
         rotate3 = "echo 3 | sudo tee /sys/class/graphics/fbcon/rotate_all";
         rotate4 = "echo 4 | sudo tee /sys/class/graphics/fbcon/rotate_all";
 
-        testnet = "speedtest-rs";
-        music = "ncspot";
 
         up = "${
           if pkgs.stdenv.hostPlatform.isDarwin then "nh darwin switch" else "nh os switch"

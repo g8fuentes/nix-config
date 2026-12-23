@@ -11,20 +11,18 @@
         layer = "top";
         position = "top";
         exclusive = true;
+        # altura fixa: o dunst (dunst.nix) usa a mesma altura e posição
+        # pra encaixar as notificações no espaço vazio à esquerda
+        height = 34;
         # barra "flutuante": desgrudada das bordas da tela
         margin-top = 8;
         margin-bottom = 0;
         margin-left = 12;
         margin-right = 12;
-        modules-left = [ "hyprland/workspaces" ];
-        modules-center = [ ];
+        # esquerda vazia de propósito: é onde as notificações aparecem
+        modules-left = [ ];
+        modules-center = [ "hyprland/workspaces" ];
         modules-right = [
-          "disk"
-          "cpu"
-          "memory"
-          "temperature"
-          "hyprland/language"
-          "keyboard-state"
           "network"
           "pulseaudio"
           "backlight"
@@ -56,18 +54,6 @@
             "*" = 9;
           };
         };
-        "hyprland/language" = {
-          "format" = "{short} {variant}";
-        };
-        "keyboard-state" = {
-          "numlock" = true;
-          "capslock" = true;
-          "format" = "{icon}{name}";
-          "format-icons" = {
-            "locked" = " ";
-            "unlocked" = " ";
-          };
-        };
         "tray" = {
           "icon-size" = 16;
           "spacing" = 10;
@@ -79,30 +65,6 @@
           tooltip = true;
           "tooltip-format" = "{:%d/%m/%Y}";
           "format-alt" = "{:%d-%m-%y}";
-        };
-        "disk" = {
-          "interval" = 30;
-          "format" = " {percentage_used}%";
-          "path" = "/";
-        };
-        "cpu" = {
-          interval = 2;
-          "format" = " {usage}%";
-          "tooltip" = true;
-        };
-        "memory" = {
-          "format" = "󰟁 {}%";
-        };
-        "temperature" = {
-          "thermal-zone" = 0;
-          "critical-threshold" = 80;
-          "format-critical" = "{icon} {temperatureC}°C";
-          "format" = "{icon} {temperatureC}°C";
-          "format-icons" = [
-            ""
-            ""
-            ""
-          ];
         };
         "backlight" = {
           "format" = "{icon} {percent}%";
@@ -185,7 +147,7 @@
       }
 
       /* ilhas flutuantes (o blur do hyprland respeita o ignore_alpha do layerrule) */
-      .modules-left,
+      .modules-center,
       .modules-right {
           background: alpha(#${config.lib.stylix.colors.base00}, 0.78);
           border: 2px solid alpha(#${config.lib.stylix.colors.base0D}, 0.6);
@@ -193,11 +155,6 @@
           padding: 0 6px;
       }
 
-      #cpu,
-      #memory,
-      #disk,
-      #temperature,
-      #keyboard-state,
       #clock,
       #battery,
       #pulseaudio,
@@ -220,7 +177,8 @@
       }
 
       #workspaces button.active {
-        color: #${config.lib.stylix.colors.base0A};
+        /* laranja do tokyo night (o esquema base16 não tem laranja) */
+        color: #ff966c;
         background-color: transparent;
         font-weight: bold;
         box-shadow: none;
@@ -242,26 +200,6 @@
         color: #${config.lib.stylix.colors.base05};
       }
 
-      #disk {
-        color: #${config.lib.stylix.colors.base05};
-      }
-
-      #cpu {
-        color: #${config.lib.stylix.colors.base05};
-      }
-
-      #memory {
-        color: #${config.lib.stylix.colors.base05};
-      }
-
-      #temperature {
-        color: #${config.lib.stylix.colors.base0B};
-      }
-
-      #keyboard-state {
-        color: #${config.lib.stylix.colors.base0D};
-      }
-
       #backlight {
         color: #${config.lib.stylix.colors.base0C};
       }
@@ -271,7 +209,7 @@
       }
 
       #pulseaudio {
-        color: #${config.lib.stylix.colors.base0E};
+        color: #${config.lib.stylix.colors.base0D};
       }
 
       #battery {

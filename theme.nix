@@ -48,7 +48,4 @@ in
       colors=$(sed -nE 's/^ *base0[0-9A-F]: *"#?([0-9a-fA-F]{6})".*/#\1/p' ${base16Scheme})
       lutgen apply -o $out ${./wallpapers + "/${name}.png"} -- $colors
     '';
-
-  # wallpaper animado (GIF em loop infinito) gerado a partir da paleta do tema
-  animatedWallpaper = pkgs.callPackage ./pkgs/digital-rain-wallpaper { base16Palette = colors; };
 }

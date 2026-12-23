@@ -6,7 +6,6 @@
         [
         ];
     })
-    pokemmo-installer
   ];
   programs.steam = {
     enable = true;

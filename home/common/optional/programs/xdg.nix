@@ -281,7 +281,7 @@
       (lib.genAttrs code (_: [ "nvim.desktop" ]))
       // (lib.genAttrs images (_: [ "feh.desktop" ]))
       // (lib.genAttrs archives (_: [ "yazi.desktop" ]))
-      // (lib.genAttrs urls (_: [ "firefox.desktop" ]))
+      // (lib.genAttrs urls (_: [ "vivaldi-stable.desktop" ]))
       // (lib.genAttrs documents (_: [ "zathura.desktop" ]))
       // (lib.genAttrs audioVideo (_: [ "mpv.desktop" ]));
   };

@@ -10,7 +10,7 @@ in {
     config = {
       keybindings = lib.mkOptionDefault {
         "${modifier}+Escape" = "exit";
-        "${modifier}+Return" = "exec foot";
+        "${modifier}+Return" = "exec kitty";
         "${modifier}+q" = "kill";
 
         "${modifier}+s" = "layout toggle split";
@@ -156,7 +156,7 @@ in {
         { command = "mako"; }
       ];
 
-      terminal = "foot";
+      terminal = "kitty";
 
       window = {
         border = 3;

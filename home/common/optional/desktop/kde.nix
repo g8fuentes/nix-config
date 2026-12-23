@@ -1,7 +1,6 @@
 { ... }: {
   imports = [
-    ../browsers/firefox.nix
-    ../browsers/chromium.nix
+    ../browsers/vivaldi.nix
     ../cli
     ../programs
     ../services

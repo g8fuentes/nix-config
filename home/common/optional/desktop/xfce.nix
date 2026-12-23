@@ -1,9 +1,8 @@
 { ... }: {
 
   imports = [
-    ../browsers/zen-browser.nix
-    ../browsers/chromium.nix
-    ../terminals/wezterm.nix
+    ../browsers/vivaldi.nix
+    ../terminals/kitty.nix
     ../cli
     ../dev
     ../neovim

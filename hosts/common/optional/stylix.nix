@@ -20,7 +20,7 @@ in
     fonts.monospace = theme.monospace;
     opacity = {
       applications = 1.0;
-      terminal = 1.0;
+      terminal = 0.85;
       desktop = 1.0;
     };
     override = { };

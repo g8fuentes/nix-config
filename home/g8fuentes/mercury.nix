@@ -1,4 +1,4 @@
-{ lib, theme, ... }:
+{ lib, ... }:
 {
   imports = [
     ../common/optional/cli
@@ -19,8 +19,6 @@
   # no systemd in proot
   systemd.user.startServices = lib.mkForce false;
   services.gpg-agent.enable = lib.mkForce false;
-
-  stylix.image = theme.wallpaper "mercury";
 
   programs.zsh.shellAliases.up = lib.mkForce "nix run home-manager/release-26.11 -- switch --flake ~/nix-config#g8fuentes@mercury";
 }

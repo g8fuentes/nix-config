@@ -36,14 +36,9 @@ in
       desktop = 1.0;
     };
     targets = outputs.lib.existing options.stylix.targets {
-      alacritty.enable = true;
       bat.enable = true;
       dunst.enable = true;
       feh.enable = true;
-      firefox.enable = true;
-      firefox.profileNames = [ "${config.home.username}" ];
-      foot.enable = true;
-      ghostty.enable = true;
       gnome.enable = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) true;
       gtk.enable = true;
       hyprland.enable = true;
@@ -54,13 +49,9 @@ in
       kde.enable = true;
       kitty.enable = true;
       mpv.enable = true;
-      ncspot.enable = true;
-      qutebrowser.enable = true;
       rofi.enable = true;
       starship.enable = true;
       tmux.enable = true;
-      wezterm.enable = true;
-      wpaperd.enable = true;
       yazi.enable = true;
       zathura.enable = true;
 

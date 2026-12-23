@@ -6,6 +6,11 @@
     ./xdg.nix
   ];
   programs = {
+
+    concord = {
+      enable = true;
+    };
+    onlyoffice.enable = true;
     obs-studio = {
       enable = true;
       plugins = with pkgs.obs-studio-plugins; [
@@ -17,19 +22,7 @@
     };
   };
   home.packages = with pkgs; [
-    claude-code
-    onlyoffice-desktopeditors
-
-    # Discord: vesktop embrulha o web app oficial com login normal -- nada de
-    # user token, que e o que da ban. Escolhido no lugar do webcord porque
-    # este esta preso no electron 41 (EOL, marcado insecure no nixpkgs).
-    discord
-
-    # mixer de audio em TUI, no lugar do pavucontrol
     pulsemixer
-
-    # instala extensoes do GNOME Shell (ex: Hanabi, pra live wallpaper em video)
-    gnome-extension-manager
   ];
 
 }
