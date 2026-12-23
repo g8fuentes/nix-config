@@ -1,4 +1,4 @@
-{ ... }:
+{ theme, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -9,7 +9,9 @@
 
     ../../common/optional/boot/systemd-boot.nix
 
-    ../../common/optional/desktop/gnome.nix
+    ../../common/optional/login/greet
+
+    ../../common/optional/desktop/hyprland.nix
 
     ../../common/optional/services/backlight.nix
 
@@ -25,6 +27,7 @@
   services.xserver.xkb.layout = "br";
   services.xserver.xkb.variant = "abnt2";
 
+  stylix.image = theme.wallpaper "avell";
   networking.hostName = "acer";
 
   # Root fs is a slow 5400rpm HDD; nh-clean's weekly GC has Persistent=true

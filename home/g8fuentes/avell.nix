@@ -2,7 +2,7 @@
 {
 
   imports = [
-    ../common/optional/desktop/hyprland.nix
+    ../common/optional/desktop/cosmic.nix
 
     ../common/optional/browsers/vivaldi.nix
     ../common/optional/terminals/kitty.nix
@@ -16,9 +16,5 @@
 
   stylix.image = theme.wallpaper "avell";
 
-  # teclado ABNT2 (pt-br) no hyprland; ele nao le services.xserver.xkb do host
-  wayland.windowManager.hyprland.settings.config.input = {
-    kb_layout = "br";
-    kb_variant = "abnt2";
-  };
+  # layout do teclado vem do host (services.xserver.xkb)
 }

@@ -1,8 +1,8 @@
-{ ... }:
+{ theme, ... }:
 {
 
   imports = [
-    ../common/optional/desktop/gnome.nix
+    ../common/optional/desktop/hyprland.nix
 
     ../common/optional/browsers/vivaldi.nix
     ../common/optional/terminals/kitty.nix
@@ -14,5 +14,11 @@
 
   ];
 
-  # layout do teclado vem do host (services.xserver.xkb)
+  stylix.image = theme.wallpaper "avell";
+
+  # teclado ABNT2 (pt-br) no hyprland; ele nao le services.xserver.xkb do host
+  wayland.windowManager.hyprland.settings.config.input = {
+    kb_layout = "br";
+    kb_variant = "abnt2";
+  };
 }
