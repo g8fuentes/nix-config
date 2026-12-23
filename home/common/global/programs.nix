@@ -145,7 +145,7 @@ in
       shellAliases = {
         cjpg = "mogrify -format jpg *.png && rm *.png";
         pick = "hyprpicker -a";
-        clock = "clock-rs";
+        clock = "clock-rs --color cyan";
         matrix = "cmatrix -b -f -C red";
         mixer = "pulsemixer";
 

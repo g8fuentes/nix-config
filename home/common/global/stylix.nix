@@ -24,8 +24,8 @@ in
     cursor =
       if pkgs.stdenv.hostPlatform.isLinux then
         {
-          name = "Bibata-Modern-Classic";
-          package = pkgs.bibata-cursors;
+          name = "phinger-cursors-dark";
+          package = pkgs.phinger-cursors;
           size = 24;
         }
       else
