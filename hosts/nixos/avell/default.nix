@@ -9,7 +9,8 @@
 
     ../../common/optional/boot/grub.nix
 
-    ../../common/optional/desktop/cosmic.nix
+    ../../common/optional/desktop/gnome.nix
+    # ../../common/optional/desktop/cosmic.nix
 
     ../../common/optional/services/backlight.nix
 

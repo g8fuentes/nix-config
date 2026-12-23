@@ -2,7 +2,8 @@
 {
 
   imports = [
-    ../common/optional/desktop/cosmic.nix
+    ../common/optional/desktop/gnome.nix
+    # ../common/optional/desktop/cosmic.nix
 
     ../common/optional/browsers/vivaldi.nix
     ../common/optional/terminals/kitty.nix
