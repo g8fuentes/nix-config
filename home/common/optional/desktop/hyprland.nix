@@ -192,7 +192,7 @@ in
         suppress_event = "maximize",
         -- transparência do terminal feita pelo compositor (janela inteira,
         -- inclusive padding e programas que pintam o próprio fundo)
-        opacity = "0.80 0.80",
+        opacity = "0.90 0.90",
       })
 
       -- waybar, dunst e rofi translúcidos: blur só onde há fundo (namespace = bar "name" / "notifications" / "rofi")
