@@ -101,6 +101,7 @@ in
 {
   imports = [
     ./common/wayland.nix
+    ../programs/xdg.nix
   ];
   home.packages = [
     pkgs.mpvpaper

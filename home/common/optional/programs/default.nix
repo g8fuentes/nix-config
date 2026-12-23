@@ -3,7 +3,6 @@
 
   imports = [
     ./vscode.nix
-    ./xdg.nix
   ];
   programs = {
 
