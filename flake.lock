@@ -759,11 +759,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797983285,
-        "narHash": "sha256-4/ARGL2yYY3cPms4veDrXkq9n1k720rvt3qLMS4wRPg=",
+        "lastModified": 1797988104,
+        "narHash": "sha256-MM1403enImi/bHXGufeB3xEUK5DsrYSQxg3roAVw5MM=",
         "owner": "g8fuentes",
         "repo": "ytm-cli",
-        "rev": "29f9dda7a50ca043bbdf50a43825611b5265d8e3",
+        "rev": "1c94e3ffa63493c395739b324915ffe39dc17f1c",
         "type": "github"
       },
       "original": {
